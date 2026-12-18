@@ -171,7 +171,7 @@ The former agent-side `run_analysis_pipeline` tool/CLI surface is removed. Pipel
 
 > **CONTRACT_VERSION 변경 (2026-05-26)**: `"v1"` → `"v2"`. 서버는 항상 `"v2"`를 echo한다. 1주일 전환 기간 동안 `"v1"`을 포함한 인커밍 요청도 수락하지만 응답은 항상 `"v2"`. 전환 기간 종료 후 `"v1"` 요청은 `invalid_request`로 거부될 수 있다.
 
-> **QA 멀티턴 (2026-05-26)**: `mode: "qa"` + `conversationKey` 가 있으면 warm session 경로(`agent/src/pi/qaSession.ts`)로 분기한다. `mode: "report"` · `mode: "checklist_explanation"` 및 `conversationKey` 없는 QA 호출은 single-call 경로(`runPiSession`)를 유지한다.
+> **QA 멀티턴 (2026-05-26)**: `mode: "qa"` + `conversationKey` 가 있으면 warm session 경로(`agent/src/pi/qaSession.ts`)로 분기한다. `mode: "report"`, `mode: "checklist_explanation"` 및 `conversationKey` 없는 QA 호출은 single-call 경로(`runPiSession`)를 유지한다.
 
 Implementation surface:
 

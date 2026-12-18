@@ -1,0 +1,264 @@
+{
+ "company": {
+  "corp_name": "카카오",
+  "stock_code": "035720",
+  "corp_code": "00258801",
+  "market": "KOSPI"
+ },
+ "disclosures": [
+  {
+   "rcept_no": "20241226000456",
+   "report_nm": "[기재정정]분기보고서 (2024.09)",
+   "rcept_dt": "20241226",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241226000456",
+   "category": "quarterly_report"
+  },
+  {
+   "rcept_no": "20241220000581",
+   "report_nm": "특수관계인에대한자금대여",
+   "rcept_dt": "20241220",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241220000581",
+   "category": "related_party_loan"
+  },
+  {
+   "rcept_no": "20241220000513",
+   "report_nm": "합병등종료보고서(합병)",
+   "rcept_dt": "20241220",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241220000513",
+   "category": "merger"
+  },
+  {
+   "rcept_no": "20241220800584",
+   "report_nm": "수시공시의무관련사항(공정공시)",
+   "rcept_dt": "20241220",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241220800584",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241219000488",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241219",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241219000488",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241216801715",
+   "report_nm": "기타경영사항(자율공시)              (배당기준일 변경 안내)",
+   "rcept_dt": "20241216",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241216801715",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241216801697",
+   "report_nm": "주주명부폐쇄기간또는기준일설정",
+   "rcept_dt": "20241216",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241216801697",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241126000570",
+   "report_nm": "대규모기업집단현황공시[분기별공시(대표회사용)]",
+   "rcept_dt": "20241126",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241126000570",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000195",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000195",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000188",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000188",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000185",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000185",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000178",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000178",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000174",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000174",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000160",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000160",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000154",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000154",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000146",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000146",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241118000140",
+   "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+   "rcept_dt": "20241118",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241118000140",
+   "category": "other"
+  },
+  {
+   "rcept_no": "20241114803072",
+   "report_nm": "기업설명회(IR)개최(안내공시)",
+   "rcept_dt": "20241114",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114803072",
+   "category": "ir_event"
+  },
+  {
+   "rcept_no": "20241114002874",
+   "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+   "rcept_dt": "20241114",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002874",
+   "category": "stock_option"
+  },
+  {
+   "rcept_no": "20241114002847",
+   "report_nm": "[기재정정]주식매수선택권부여에관한신고",
+   "rcept_dt": "20241114",
+   "parsed_text": null,
+   "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20241114002847",
+   "category": "stock_option"
+  }
+ ],
+ "financials": {
+  "revenue": 640465512784.0,
+  "operating_income": 137725978047.0,
+  "equity": 7307811157243.0,
+  "market_cap": null
+ },
+ "price_volume": {
+  "daily": [
+   {
+    "date": "20250516",
+    "close": 37400.0,
+    "volume": 912660
+   }
+  ],
+  "monthly_return_max": null,
+  "volume_spike_ratio": null
+ },
+ "news_docs": [
+  {
+   "title": "두나무 지분 인수 각축전…하나은행 발표 이후 6일 만에 한화증권 추가...",
+   "date": "2026-05-20",
+   "body": "한화투자증권은 카카오인베스트먼트가 보유한 두나무 지분율 3.90%에 해당하는 주식 136만1050주를 약 5978억원에 추가 취득한다고 20일 공시했다. 주식 취득 예정일은 내달 15일이다. 이번 인수가 완료되면...",
+   "url": "https://www.socialvalue.kr/news/view/1065607953583562"
+  },
+  {
+   "title": "한화투자증권, 두나무 3대 주주 오른다…카카오 지분 정리·금융권 존재...",
+   "date": "2026-05-20",
+   "body": "20일 금융감독원 전자공시시스템(DART)에 따르면 한화투자증권은 카카오인베스트먼트가 보유한 두나무... 거래가 끝나면 카카오인베스트먼트의 두나무 보유 주식은 4만5000주 수준만 남는다. 이번 거래로 두나무를...",
+   "url": "https://www.seoultimes.news/news/article.html?no=2000095879"
+  },
+  {
+   "title": "한화투자증권, 두나무 지분 6000억 추가 매입…3대 주주 오른다",
+   "date": "2026-05-20",
+   "body": "20일 금융감독원 전자공시시스템에 따르면 한화투자증권은 카카오인베스트먼트로부터 두나무 지분 3.90%에 해당하는 주식 136만1050주를 약 5978억원에 취득하기로 했다. 취득 예정일은 다음 달 15일이다. 이번 인수 이후...",
+   "url": "https://www.g-enews.com/view.php?ud=20260520192014841e30fcb1ba8_1"
+  },
+  {
+   "title": "한화證, 두나무 지분 3.9% 추가 취득…가상자산 인프라 ‘승부수’",
+   "date": "2026-05-20",
+   "body": "한화투자증권은 20일 이사회를 열고 카카오인베스트먼트가 보유한 두나무 주식 136만1050주(지분율 3.90%)를 약 5978억원에 취득하기로 결의했다고 공시했다. 이는 자기자본의 28.91%에 해당하는 규모다. 취득 예정일은 다음...",
+   "url": "https://www.kukinews.com/article/view/kuk202605200192"
+  },
+  {
+   "title": "한화투자증권, 6,000억 투자해 두나무 지분 9.84% 확보",
+   "date": "2026-05-20",
+   "body": "20일 금융투자업계 및 전자공시에 따르면 한화투자증권은 카카오인베스트먼트가 보유한 두나무 지분 3.90%에 해당하는 주식 136만1,050주를 5,978억 원에 추가 취득한다고 공시했다. 주식 취득 예정일은 내달 15일로 잡혔다....",
+   "url": "https://www.globale.co.kr/news/articleView.html?idxno=38372"
+  },
+  {
+   "title": "한화證, 두나무 지분 약 6천억원 추가 취득…3대주주(종합)",
+   "date": "2026-05-20",
+   "body": "한화투자증권이 카카오인베스트먼트에서 약 6천억원 규모의 두나무 주식을 추가 취득해 주주 지위 3위를... 90%에 해당하는 주식 136만1천50주를 약 5천978억원에 추가 취득한다고 20일 공시했다. 주식 취득 예정일은 다음...",
+   "url": "https://www.yna.co.kr/view/AKR20260520169051008?input=1195m"
+  },
+  {
+   "title": "한화 9.84%로 두나무 전략주주 부상…카카오는 사실상 정리",
+   "date": "2026-05-20",
+   "body": "한투, 카카오인베 매입...두나무 지분율 9.84%로 한화투자증권은 20일 이사회를 열고 두나무 주식 136만1050주를 5978억4393만원에 취득하기로 결정했다고 공시했다. 취득 예정일은 6월15일이다. 이번 거래는 전액 현금 매수...",
+   "url": "https://www.bloter.net/news/articleView.html?idxno=663041"
+  },
+  {
+   "title": "'이차전지 신화' 금양, 결국 코스피서 퇴출",
+   "date": "2026-05-20",
+   "body": "한때 '배터리 유망주'로 불리며 국내 주식시장에 이차전지 투자 열풍을 이끌었던 부산의 중견기업 금양이... 각종 비리와 부당대우, 사건사고와 미담 등 모든 얘깃거리를 알려주세요.이메일 : 카카오톡...",
+   "url": "https://www.nocutnews.co.kr/news/6520464?utm_source=naver&utm_medium=article&utm_campaign=20260520063848"
+  },
+  {
+   "title": "한화투자증권, 두나무 지분 3.9% 추가 매입...3대 주주 된다",
+   "date": "2026-05-20",
+   "body": "한화투자증권은 카카오인베스트먼트가 보유한 두나무 지분 중 136만1050주(3.9%)를 5978억4393만원에 취득한다고 20일 공시했다. 매각가는 주당 약 43만9252원으로, 두나무가 주식교환에 반대하는 주주들을 위해 책정한...",
+   "url": "https://www.techm.kr/news/articleView.html?idxno=152029"
+  },
+  {
+   "title": "한화증권도 두나무 지분 추가 취득 추진",
+   "date": "2026-05-20",
+   "body": "한화투자증권은 카카오인베스트먼트가 보유한 두나무 주식 136만1050주(발행주식 총수의 3.90%)를 약 5978억원에 취득한다고 20일 공시했다. 이로써 한화투자증권의 두나무 지분율은 기존 5.94%에서 9.84%로 확대된다....",
+   "url": "http://www.inews24.com/view/1970279"
+  }
+ ],
+ "parsed_reports": [
+  {
+   "source": "DART:20241226000456:[기재정정]분기보고서 (2024.09)",
+   "parsed_text": "카카오/분기보고서/2024.12.26 잠시만 기다려주세요. 유 카카오 IR 현재목차 전체문서 선택 검색 이전 다음 본문 +본문선택+ 2024.12.26 [정정] 분기보고서 2024.11.14 분기보고서 첨부 +첨부선택+ 2024.11.14 분기검토보고서 2024.11.14 분기연결검토보고서 +직전 정기보고서 바로가기+ 2024.09.26 반기보고서 2024.06.21 분기보고서 2024.04.18 사업보고서 +문서 선택+ -본문문서선택- 2024.12.26 [정정] 분기보고서 2024.11.14 분기보고서 -첨부문서선택- 2024.11.14 분기검토보고서 2024.11.14 분기연결검토보고서 -직전 정기보고서 바로가기- 2024.09.26 반기보고서 2024.06.21 분기보고서 2024.04.18 사업보고서 영문보기 다운로드 인쇄 닫기 문서목차"
+  },
+  {
+   "source": "DART:20241220000581:특수관계인에대한자금대여",
+   "parsed_text": "카카오/특수관계인에대한자금대여/2024.12.20 잠시만 기다려주세요. 유 카카오 IR 현재목차 전체문서 선택 검색 이전 다음 본문 +본문선택+ 2024.12.20 특수관계인에대한자금대여 첨부 +첨부선택+ +문서 선택+ -본문문서선택- 2024.12.20 특수관계인에대한자금대여 영문보기 다운로드 인쇄 닫기 문서목차 ☞ 본 공시사항은 [공정거래위원회] 소관사항입니다."
+  },
+  {
+   "source": "DART:20241220000513:합병등종료보고서(합병)",
+   "parsed_text": "카카오/합병등종료보고서/2024.12.20 잠시만 기다려주세요. 유 카카오 IR 현재목차 전체문서 선택 검색 이전 다음 본문 +본문선택+ 2024.12.20 합병등종료보고서 첨부 +첨부선택+ +문서 선택+ -본문문서선택- 2024.12.20 합병등종료보고서 영문보기 다운로드 인쇄 닫기 문서목차"
+  }
+ ],
+ "missing_fields": []
+}

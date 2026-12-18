@@ -11,10 +11,10 @@
 | 담당 | 구현 범위 | 근거 |
 |------|----------|------|
 | **C** | 공통 레이아웃, Auth, 대시보드, 워치리스트, 공시 알림, 포트폴리오, 설정, API Route Handlers, DB 연동 | 오케스트레이션 전체 |
-| **B** | 리포트 상세, Q&A 페이지, 분석 관련 UI 컴포넌트 (ChecklistPanel · RiskBadge · ReportSection) | 분석 산출물 직접 소유 |
+| **B** | 리포트 상세, Q&A 페이지, 분석 관련 UI 컴포넌트 (ChecklistPanel, RiskBadge, ReportSection) | 분석 산출물 직접 소유 |
 | **A** | 종목 검색 UI (SearchInput + 결과 목록), 워치리스트 AddStockModal | k-skill 연동 직접 소유 |
 
-> 원칙: 각자 백엔드 산출물을 직접 소비하는 UI를 담당. C가 레이아웃·라우팅 셸 먼저 완성하면 A·B가 병렬로 컴포넌트 작업.
+> 원칙: 각자 백엔드 산출물을 직접 소비하는 UI를 담당. C가 레이아웃, 라우팅 셸 먼저 완성하면 A, B가 병렬로 컴포넌트 작업.
 
 ---
 
@@ -24,10 +24,10 @@
 |------|------|
 | Framework | Next.js 14 App Router |
 | Styling | Tailwind CSS + CSS Variables (`docs/08-design-system.md`) |
-| 폰트 | Bebas Neue · Noto Sans KR · IBM Plex Mono (Google Fonts) |
+| 폰트 | Bebas Neue, Noto Sans KR, IBM Plex Mono (Google Fonts) |
 | 아이콘 | `@tabler/icons-react` |
 | 상태관리 | Zustand |
-| 서버통신 | fetch + React Query (캐싱·폴링) |
+| 서버통신 | fetch + React Query (캐싱, 폴링) |
 | 인증 | JWT — C 담당 |
 | Markdown | `react-markdown` — 리포트 렌더링 |
 
@@ -53,14 +53,14 @@ app/
 │   ├── report/
 │   │   ├── page.tsx                # [C] REP-03 리포트 목록
 │   │   └── [corpCode]/
-│   │       ├── page.tsx            # [B] REP-01·02·03 리포트 상세
+│   │       ├── page.tsx            # [B] REP-01, 02, 03 리포트 상세
 │   │       └── _components/
 │   │           ├── ChecklistPanel.tsx   # [B]
 │   │           ├── ReportSection.tsx    # [B]
 │   │           ├── WarningReport.tsx    # [B]
 │   │           └── ChangeBanner.tsx     # [B] MEM-02
 │   ├── qa/page.tsx                 # [B] QA-01
-│   ├── portfolio/page.tsx          # [C] PF-01 · DASH-02
+│   ├── portfolio/page.tsx          # [C] PF-01, DASH-02
 │   └── settings/page.tsx           # [C]
 └── api/                            # [C] Next.js Route Handlers
     ├── auth/[...]/route.ts
@@ -92,8 +92,8 @@ Sidebar           # 네비게이션 + 알림 뱃지
 레이아웃: `assets/gongsiri_main_dashboard.html` 그대로
 
 ```
-MetricRow (4개)         # 종목 수 · 신규 공시 · 주의 · 위험
-WatchlistTable          # 종목 · 현재가 · 등락 · RiskBadge · 작전주 지수 바
+MetricRow (4개)         # 종목 수, 신규 공시, 주의, 위험
+WatchlistTable          # 종목, 현재가, 등락, RiskBadge, 작전주 지수 바
 AlertPanel              # 최근 공시 알림 (위험/주의/공시)
 PortfolioRiskSummary    # 전체 위험도 바 + 안전/주의/위험 카운트
 ```
@@ -117,10 +117,10 @@ StockCard 그리드    # 등록 종목 목록 (RiskBadge 포함)
 
 ---
 
-### 포트폴리오 (`/portfolio`) — PF-01 · DASH-02
+### 포트폴리오 (`/portfolio`) — PF-01, DASH-02
 
 ```
-PortfolioInputForm   # 종목·수량·매입가 입력
+PortfolioInputForm   # 종목, 수량, 매입가 입력
 WeightedRiskBar      # 보유 비중 가중 위험도
 HoldingRow 목록       # 종목별 리스크 점수
 ```
@@ -152,7 +152,7 @@ HoldingRow 목록       # 종목별 리스크 점수
 SearchInput
   - 입력 디바운스 300ms
   - GET /api/stocks/search?q={keyword} 호출
-  - 결과: 종목명 · 종목코드 · 시장 목록
+  - 결과: 종목명, 종목코드, 시장 목록
 
 AddStockModal
   - SearchInput 포함
@@ -170,7 +170,7 @@ AddStockModal
 
 ## B 담당 구현
 
-### 리포트 상세 (`/report/[corpCode]`) — REP-01·02·03
+### 리포트 상세 (`/report/[corpCode]`) — REP-01, 02, 03
 
 **B 산출물 → UI 매핑**:
 
@@ -188,7 +188,7 @@ AnalysisResult.checklist[]
     .evidence[]      → 근거 태그 (Mono 스타일)
 
 risk_level == "high"
-  → WarningReport (단기·장기 리포트 영역 숨김)
+  → WarningReport (단기, 장기 리포트 영역 숨김)
   → short_term_report를 경고 리포트로 표시
 
 risk_level in ("normal", "caution")
@@ -286,7 +286,7 @@ Week 1
   [C] 공통 레이아웃 셸 (Sidebar + AgentStatusBar + Topbar)
   [C] Auth 페이지 (로그인/회원가입)
 
-Week 2  ← C 셸 완성 후 A·B 병렬 시작
+Week 2  ← C 셸 완성 후 A, B 병렬 시작
   [C] 대시보드 + 워치리스트 목록 + API Routes 기본
   [A] SearchInput + AddStockModal (워치리스트 내 종목 추가)
   [B] RiskBadge + RiskProgressBar + ChecklistRow (공통 컴포넌트)
@@ -298,7 +298,7 @@ Week 3
 
 Week 4
   [B] Q&A 페이지
-  [C] MEM-01·02 (이력 저장 + 변화 감지 배너)
+  [C] MEM-01, 02 (이력 저장 + 변화 감지 배너)
   [C] 온보딩 + 통합 테스트
 ```
 

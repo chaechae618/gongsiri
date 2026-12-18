@@ -1,7 +1,7 @@
 # AGENTS.md — gongsiri 팀 R&R
 
 > 공시리 = 관심종목 공시를 자동 모니터링하고 작전주 6개 항목을 판별해 경고/리포트를 보내는 개인 주식 AI 에이전트.
-> 작업 전 반드시 `docs/`를 먼저 읽는다 (인터페이스·스키마·기능 ID 모두 `docs/`가 SoT, 모호 시 `assets/공시리 기획서.pdf`).
+> 작업 전 반드시 `docs/`를 먼저 읽는다 (인터페이스, 스키마, 기능 ID 모두 `docs/`가 SoT, 모호 시 `assets/공시리 기획서.pdf`).
 
 ## Repo 1depth 구조
 
@@ -25,9 +25,9 @@ gongsiri/
 
 | 담당  | 영역                     | 코드 경로                                                                               | 핵심 산출                                                                                |
 | ----- | ------------------------ | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| **A** | 수집·정규화              | `backend/collector/` (`dart.py`, `krx/`, `naver/`, `document_parse.py`, `normalize.py`) | `normalized_data_bundle` (A→B 인터페이스, `backend/schemas/bundle.py`)                   |
-| **B** | 분석·리포트              | `backend/analyzer/` (`checklist.py`, `solar_step1.py`, `solar_step2.py`, `qa.py`)       | `analysis_result` (B→C 인터페이스: risk_score/level + 단기·장기 리포트)                  |
-| **C** | Pi 런타임·오케스트레이션 | `agent/`                                                                                | Pi SDK HTTP service, manual prompt runtime, skill/tool orchestration, typed Pi envelopes |
+| **A** | 수집, 정규화              | `backend/collector/` (`dart.py`, `krx/`, `naver/`, `document_parse.py`, `normalize.py`) | `normalized_data_bundle` (A→B 인터페이스, `backend/schemas/bundle.py`)                   |
+| **B** | 분석, 리포트              | `backend/analyzer/` (`checklist.py`, `solar_step1.py`, `solar_step2.py`, `qa.py`)       | `analysis_result` (B→C 인터페이스: risk_score/level + 단기, 장기 리포트)                  |
+| **C** | Pi 런타임, 오케스트레이션 | `agent/`                                                                                | Pi SDK HTTP service, manual prompt runtime, skill/tool orchestration, typed Pi envelopes |
 
 > PR23(`feature/C-pi-agent-demo`) 이후 C의 canonical runtime root는 `agent/`이고, report/QA 데모 경로는 `frontend → backend → agent(Pi SDK)` 순서로 호출된다. cron, DB 히스토리, 인증 고도화는 여전히 out-of-scope다.
 
@@ -36,10 +36,10 @@ gongsiri/
 | #   | 항목                     | 정량 임계값 (코드)      | 정성 해석 (Solar) | 정량 owner | Solar owner |
 | --- | ------------------------ | ----------------------- | ----------------- | ---------- | ----------- |
 | 1   | 사업목적 변경            | A (DART 정관변경)       | B (`solar_step1`) | A          | B           |
-| 2   | 핫테마 편승              | A (뉴스·사업목적)       | B                 | A          | B           |
-| 3   | 구조변경 (지배구조·인수) | A (DART 주요사항보고서) | B                 | A          | B           |
+| 2   | 핫테마 편승              | A (뉴스, 사업목적)       | B                 | A          | B           |
+| 3   | 구조변경 (지배구조, 인수) | A (DART 주요사항보고서) | B                 | A          | B           |
 | 4   | 비정상 주가급등          | A (`krx/trade_info`)    | B                 | A          | B           |
-| 5   | CB·감자 이력             | A (DART)                | B                 | A          | B           |
+| 5   | CB, 감자 이력             | A (DART)                | B                 | A          | B           |
 | 6   | 실적괴리                 | A (DART 재무)           | B                 | A          | B           |
 
 - 총점 0–1 정상 → STEP2 진행
@@ -87,14 +87,14 @@ cd frontend && npm run dev -- --hostname 127.0.0.1 --port 3000
 
 ## 작업 규칙 (요약)
 
-1. **항상 `docs/`를 먼저 읽고 코드를 짠다** — 인터페이스·스키마·기능 ID 모두 `docs/`가 SoT. 모호 시 `assets/공시리 기획서.pdf`.
+1. **항상 `docs/`를 먼저 읽고 코드를 짠다** — 인터페이스, 스키마, 기능 ID 모두 `docs/`가 SoT. 모호 시 `assets/공시리 기획서.pdf`.
 2. **브랜치**: `feature/<owner>-<scope>` (예: `feature/A-collector-dart`). PR 타겟은 항상 `dev`.
    PR 단위 = 도메인 단위 (front+backend 한 PR, 기능 단위).
-3. **main·dev 직접 push 금지** — Claude PreToolUse hook + lefthook pre-push + GitHub branch protection 3중 차단.
+3. **main, dev 직접 push 금지** — Claude PreToolUse hook + lefthook pre-push + GitHub branch protection 3중 차단.
 4. **commit**: `/commit` 스킬 사용 권장. Conventional Commits `<type>(<scope>): <summary>`, 7 types: `feat | fix | docs | chore | refactor | test | style`.
 5. **인터페이스 변경**: A↔B↔C 스키마 수정은 PR + 팀 합의 + `docs/03-interface-schema.md` 갱신 필수.
 6. **환경변수**: 새 키 추가 시 `.env.example` + `docs/04-env-vars.md` 동시 갱신. 환경변수는 리포 루트의 `.env.example`을 참조한다 (agent 폴더 별도 env 파일 없음).
-7. **언어**: 본문·코멘트·커밋 메시지 한국어 OK, 코드·식별자는 영문.
+7. **언어**: 본문, 코멘트, 커밋 메시지 한국어 OK, 코드, 식별자는 영문.
 8. **lint**: `lefthook install` 한 번으로 자동 활성화. pre-commit이 변경 파일만 검사 (`*.py`→ruff, `*.{js,ts,jsx,tsx}`→eslint).
 
 ## 협업 규칙 (docs/rules/)
@@ -103,9 +103,9 @@ cd frontend && npm run dev -- --hostname 127.0.0.1 --port 3000
 
 | 파일                                                    | 분과                 | 한 줄 요약                                                                                |
 | ------------------------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------- |
-| [code-style.md](docs/rules/code-style.md)               | Code Style / Quality | Modular Code 4규칙(진입점 순수성·잡동사니 파일 금지·단일 책임·200 LOC 상한) + 포맷·네이밍 |
-| [version-control.md](docs/rules/version-control.md)     | Version Control      | 브랜치·Conventional Commit·"코딩 전 1 PR = 1 concern 분해"·PR 크기 가이드                 |
-| [change-management.md](docs/rules/change-management.md) | Change Management    | A↔B↔C 인터페이스 변경 절차·CODEOWNERS·자동 라벨·에스컬레이션                              |
+| [code-style.md](docs/rules/code-style.md)               | Code Style / Quality | Modular Code 4규칙(진입점 순수성, 잡동사니 파일 금지, 단일 책임, 200 LOC 상한) + 포맷, 네이밍 |
+| [version-control.md](docs/rules/version-control.md)     | Version Control      | 브랜치, Conventional Commit, "코딩 전 1 PR = 1 concern 분해", PR 크기 가이드                 |
+| [change-management.md](docs/rules/change-management.md) | Change Management    | A↔B↔C 인터페이스 변경 절차, CODEOWNERS, 자동 라벨, 에스컬레이션                              |
 
 > 규칙 본문은 `docs/rules/`에만 있음 — 여기에 복붙 금지. 이 표는 포인터일 뿐이다.
 > Codex 도 `.codex/hooks.json` SessionStart 훅으로 동일 규칙 요약을 주입받는다 (Claude Code 와 같은 경험).
@@ -116,7 +116,7 @@ cd frontend && npm run dev -- --hostname 127.0.0.1 --port 3000
 2. `docs/05-feature-spec.md` §5.x에 기능 ID 등록
 3. 인터페이스 변경 있으면 `docs/03-interface-schema.md` 갱신
 4. 환경변수 추가 있으면 `.env.example` + `docs/04-env-vars.md`
-5. 코드 작성·테스트
+5. 코드 작성, 테스트
 6. `/commit` 스킬로 커밋 (스킬이 자동으로 type/scope 분석)
 7. `git push -u origin feature/<owner>-<scope>` → GitHub PR (base=dev)
 8. 모든 `dev` 대상 PR은 **최소 1명 이상 리뷰 후 머지**. 인터페이스/문서 권한 변경은 반드시 리뷰 확보.
@@ -156,7 +156,7 @@ lefthook install
 
 ## QA 멀티턴 컨텍스트
 
-QA는 같은 `(user, corp)` 단위로 컨텍스트가 이어집니다 (TTL 30m, LRU 100). `conversationKey="${user_id}::${corp_code}"` 기준으로 warm session이 유지되며, 세션 만료·재기동 시 `qa_history`의 최근 N≤20턴이 cold replay됩니다. Report·checklist_explanation은 single-call 경로를 유지합니다.
+QA는 같은 `(user, corp)` 단위로 컨텍스트가 이어집니다 (TTL 30m, LRU 100). `conversationKey="${user_id}::${corp_code}"` 기준으로 warm session이 유지되며, 세션 만료, 재기동 시 `qa_history`의 최근 N≤20턴이 cold replay됩니다. Report, checklist_explanation은 single-call 경로를 유지합니다.
 
 ## 네이밍 컨벤션 (Tools & Skills)
 
@@ -178,11 +178,11 @@ QA는 같은 `(user, corp)` 단위로 컨텍스트가 이어집니다 (TTL 30m, 
 | TS const                                               | `SCREAMING_SNAKE_CASE` + `_SKILL`                             | `GONGSIRI_DISCLOSURE_INTAKE_SKILL`                                 |
 | TS file                                                | `camelCase.ts` (`Skill` suffix 불필요)                        | `disclosureRouter.ts`                                              |
 
-> **중요:** TS 파일명 `*Skill.ts`는 Pi SDK skill 등록 코드 전용으로 예약된다. 결정론적 라우터·디스패처는 `*Skill.ts`로 명명하지 말고 `triggers/` 디렉토리에 둔다.
+> **중요:** TS 파일명 `*Skill.ts`는 Pi SDK skill 등록 코드 전용으로 예약된다. 결정론적 라우터, 디스패처는 `*Skill.ts`로 명명하지 말고 `triggers/` 디렉토리에 둔다.
 
 ## Out of scope
 
 - 실시간 주가/매매 연동
-- 비상장사·코인·해외주식
+- 비상장사, 코인, 해외주식
 - 소셜 기능
 - "작전주 사전 탐지" 절대적 주장 (포지셔닝: "공시 기반 위험 점검")

@@ -11,7 +11,7 @@
 |------|----|
 | 로고 워드마크 | **Bebas Neue** `−0.07em` |
 | 로고 서브 | `DISCLOSURE AI` `0.08em` |
-| 브랜드 컬러 | Navy `#0A0F1C` · Blue `#3B8BFF` · Red `#E24B4A` |
+| 브랜드 컬러 | Navy `#0A0F1C`, Blue `#3B8BFF`, Red `#E24B4A` |
 
 ---
 
@@ -61,9 +61,9 @@
 
 ### RiskBadge
 ```
-안전  → bg #EAF3DE · text #3B6D11 · dot #639922
-주의  → bg #FAEEDA · text #854F0B · dot #BA7517
-위험  → bg #FCEBEB · text #A32D2D · dot #E24B4A
+안전  → bg #EAF3DE, text #3B6D11, dot #639922
+주의  → bg #FAEEDA, text #854F0B, dot #BA7517
+위험  → bg #FCEBEB, text #A32D2D, dot #E24B4A
 ```
 - padding: `3–4px 8–12px`, border-radius: `100px`
 - dot: `5–6px` 원형

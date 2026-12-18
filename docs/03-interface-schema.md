@@ -384,7 +384,7 @@ Backend persistence after real success:
 - `_watchlist_views()` 호출 시 `ThreadPoolExecutor(max_workers=5)`로 워치리스트 전 종목 병렬 조회
 - `as_completed(timeout=6)` 상한 적용 — 6초 내 응답 없는 종목은 null 처리
 - stock_code 또는 market 없는 항목은 즉시 null
-- 네트워크 오류·비정상 응답 등 모든 예외는 null로 흡수하여 대시보드 전체 장애 방지
+- 네트워크 오류, 비정상 응답 등 모든 예외는 null로 흡수하여 대시보드 전체 장애 방지
 - `add_watchlist_item()` 단건 응답은 price/change_rate 기본값 null (즉시 조회 불필요)
 
 ## Dev DB Persistence Contract (#44)
