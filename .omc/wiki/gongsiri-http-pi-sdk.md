@@ -28,7 +28,7 @@ schemaVersion: 1
 
 ## 배경
 
-report·QA 경로를 에이전트와 연결하는 방법을 논의. 기존 `docs/06`은 subprocess
+report, QA 경로를 에이전트와 연결하는 방법을 논의. 기존 `docs/06`은 subprocess
 기반("no HTTP delegation in PR1")이었고, `gongsiri-8.md`의 "보류 결정"이
 정확히 이 전환을 별도 PR로 미뤄둔 항목이었음 — 그 항목을 지금 take up.
 
@@ -48,7 +48,7 @@ report·QA 경로를 에이전트와 연결하는 방법을 논의. 기존 `docs
    이 런타임으로 재구성.
 3. **백엔드 서비스 계층이 에이전트를 내부 HTTP로 호출.** 에이전트는 컨트롤러 아래,
    서비스 계층이 부르는 위치.
-4. **에이전트는 leaf.** 백엔드 HTTP·운영 DB를 절대 안 건드림 → `backend → agent →
+4. **에이전트는 leaf.** 백엔드 HTTP, 운영 DB를 절대 안 건드림 → `backend → agent →
 /pipeline/trigger → backend` 순환 제거. **단, report 경로에서는 agent가 `noTools: "all"` 없이
    4개 tool(`run_risk_analysis`, `fetch_disclosure_evidence`, `fetch_trade_info`, `search_news`)을
    자율 호출하는 tool-loop로 동작한다 (2026-05-28 reversal — 상세는 §2026-05-28 결정 reversal).**
@@ -93,7 +93,7 @@ Frontend ──HTTP──> Backend (FastAPI)
 
 ### 배경
 
-이전 결정(2026-05-21)은 report·QA 모두 `noTools: "all"`로 Pi SDK를 단발 호출로만 사용하는 방향이었다.
+이전 결정(2026-05-21)은 report, QA 모두 `noTools: "all"`로 Pi SDK를 단발 호출로만 사용하는 방향이었다.
 그러나 실제 구현 검증 결과, `noTools: "all"` 아래에서는 agent가 tool을 전혀 실행하지 못해
 "진짜 에이전트" 동작이 불가능함이 확인됨. 사용자가 Round 3/4에서 명시적으로
 "agent가 첫 turn에 `run_risk_analysis`를 직접 호출"하는 것을 핵심 변화로 정의함에 따라

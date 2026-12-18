@@ -9,7 +9,7 @@ labels: enhancement
 
 <!-- 어떤 기능을 원하는지 한두 줄로 -->
 
-## 동기 · 배경
+## 동기, 배경
 
 <!-- 왜 이 기능이 필요한가 -->
 
@@ -20,9 +20,9 @@ labels: enhancement
 ## 관련 기능 ID
 
 <!-- 예: AN-01, AGENT-ANALYZER-02 / 없으면 N/A -->
-<!-- ID 체계 상세: docs/05-feature-spec.md §5.1(구현자 관점)·§5.8(에이전트 관점) -->
+<!-- ID 체계 상세: docs/05-feature-spec.md §5.1(구현자 관점), §5.8(에이전트 관점) -->
 <!-- 신규 기능은 docs/05-feature-spec.md §5.3 에 ID 먼저 등록 -->
 
 ## 담당자
 
-<!-- A (수집·정규화) / B (분석·리포트) / C (API·스케줄러·DB·Frontend) -->
+<!-- A (수집, 정규화) / B (분석, 리포트) / C (API, 스케줄러, DB, Frontend) -->

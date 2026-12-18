@@ -25,7 +25,7 @@ Stage relevant changes, write a Conventional Commit message, and execute `git co
 1. **브랜치 가드 (먼저)**:
    - `git branch --show-current` 실행.
    - 결과가 `main` 또는 `dev` 이면 **즉시 중단** 하고 사용자에게 다음을 안내:
-     > "현재 `<branch>` 브랜치입니다. gongsiri 컨벤션상 main·dev 에서는 commit 금지. `git checkout -b feature/<owner>-<scope>` 로 분기 후 다시 호출하세요."
+     > "현재 `<branch>` 브랜치입니다. gongsiri 컨벤션상 main, dev 에서는 commit 금지. `git checkout -b feature/<owner>-<scope>` 로 분기 후 다시 호출하세요."
    - 그 외 브랜치면 진행.
 
 2. **변경 사항 파악**:
@@ -43,14 +43,14 @@ Stage relevant changes, write a Conventional Commit message, and execute `git co
      - `feat` 새 기능 / 사용자 영향이 있는 추가
      - `fix` 버그 수정
      - `docs` 문서 변경만
-     - `chore` 빌드·도구·잡일 (코드 동작 변화 없음)
+     - `chore` 빌드, 도구, 잡일 (코드 동작 변화 없음)
      - `refactor` 동작 동일, 구조 개선
-     - `test` 테스트 추가·수정
-     - `style` 포맷·세미콜론·공백만 (로직 변화 없음)
+     - `test` 테스트 추가, 수정
+     - `style` 포맷, 세미콜론, 공백만 (로직 변화 없음)
    - **scope (선택)**: 작업 범위 단어 한 개. 작은 변경이거나 범위가 명확하면 생략 가능.
      - 예: `collector-dart`, `solar-step1`, `scheduler`, `bundle-schema`, `eslint`
    - **summary**: 50자 내, 명령형 동사로 시작, 마침표 없음. 한국어/영어 모두 가능 (한국어 본문 권장).
-   - **본문 (선택)**: 빈 줄 후 wrap 72, 변경 이유·맥락. 한국어 OK.
+   - **본문 (선택)**: 빈 줄 후 wrap 72, 변경 이유, 맥락. 한국어 OK.
 
 5. **커밋 메시지 후보 제시 → 사용자 확인**:
    - 후보 메시지를 출력하고 OK 여부를 확인한 뒤 `git commit -m` 으로 실행. 메시지만 출력하고 끝내지 않는다.

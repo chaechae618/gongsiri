@@ -37,14 +37,14 @@ gongsiri Pi 에이전트 설계 중 정립한 핵심 개념. openclaw(373k★) �
 - gongsiri tool 5개 (`agent/src/tools/`, 모두 `defineTool()` 기반):
   - `fetch_disclosures` — DART 공시 목록 조회 (qa 전용)
   - `run_risk_analysis` — 6항목 작전주 정량 채점 (report 첫 턴 필수, qa)
-  - `fetch_disclosure_evidence` — 공시 본문·재무 evidence 조회 (report, qa)
-  - `fetch_trade_info` — KRX 주가·거래량 조회 (report, qa)
+  - `fetch_disclosure_evidence` — 공시 본문, 재무 evidence 조회 (report, qa)
+  - `fetch_trade_info` — KRX 주가, 거래량 조회 (report, qa)
   - `search_news` — 네이버 뉴스 검색 (report, qa)
 
-## Skill = 절차·노하우 (머리)
+## Skill = 절차, 노하우 (머리)
 
 - "이런 종류의 일은 → 어떤 툴을 → 어떤 요청으로 → 어떤 순서로 쓴다"는 패키지된 노하우.
-- 툴을 직접 실행하지 않음. 툴을 _언제·어떻게_ 쓸지 알 뿐.
+- 툴을 직접 실행하지 않음. 툴을 _언제, 어떻게_ 쓸지 알 뿐.
 - Pi SDK `SKILL.md` = 코드가 아니라 **YAML frontmatter(`name`/`description`/`tools`) + 지침 마크다운**.
 - gongsiri skill 3개 (`gongsiri-` prefix 필수, Pi SDK `skillsOverride`로 로드):
   - `gongsiri-report` — tool-loop 활성, 4개 tool 자율 호출, 최대 5턴 60s
@@ -59,7 +59,7 @@ Agent (프롬프트/트리거 받고 처리 가능 판단)
        └─ Tool (실제 실행)
 ```
 
-비유: **Tool = 망치·드라이버 / Skill = 조립 설명서 / Agent = 작업자**.
+비유: **Tool = 망치, 드라이버 / Skill = 조립 설명서 / Agent = 작업자**.
 
 ## Tool vs API — `tool ⊃ API`
 
@@ -72,8 +72,8 @@ Agent (프롬프트/트리거 받고 처리 가능 판단)
 
 > **"에이전트가 이걸로 *판단/추론*을 하는가, 사람이 _보기만_ 하는가?"**
 
-- 주가·공시 → 에이전트가 작전주 6항목 판정에 씀 → tool ✅
-- 워치리스트 CRUD·리포트 열람 → 사람이 화면에서 보기만 함 → tool ❌
+- 주가, 공시 → 에이전트가 작전주 6항목 판정에 씀 → tool ✅
+- 워치리스트 CRUD, 리포트 열람 → 사람이 화면에서 보기만 함 → tool ❌
 - 모든 엔드포인트가 아니라 **추론에 필요한 부분집합만** tool로 래핑.
 
 관련: [[gongsiri 에이전트 아키텍처]]

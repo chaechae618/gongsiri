@@ -1,7 +1,7 @@
 # 협업 규칙 — Change Management
 
 > SE 분과: **Change Management**
-> 이 문서는 gongsiri 의 인터페이스 변경·소유권·자동 라벨·에스컬레이션 규칙을 정의한다.
+> 이 문서는 gongsiri 의 인터페이스 변경, 소유권, 자동 라벨, 에스컬레이션 규칙을 정의한다.
 > 규칙 본문은 여기에만 있다 — 다른 곳은 포인터일 뿐이다.
 
 ---
@@ -27,8 +27,8 @@ A↔B↔C 사이의 공유 스키마는 무단 변경 시 전체 파이프라인
 
 | 경로 | 소유자 | 이유 |
 |------|--------|------|
-| `/backend/schemas/` | A · B · C 전원 | 공유 인터페이스 — 누가 바꿔도 전원이 본다 |
-| `/docs/` | A · B · C 전원 | 설계 문서는 SoT — 전원 합의 |
+| `/backend/schemas/` | A, B, C 전원 | 공유 인터페이스 — 누가 바꿔도 전원이 본다 |
+| `/docs/` | A, B, C 전원 | 설계 문서는 SoT — 전원 합의 |
 
 - CODEOWNERS 에 등록된 경로가 변경되면 GitHub 가 해당 소유자를 자동으로 리뷰 요청한다.
 - 실제 GitHub 핸들(`@handle`)은 PR 리뷰 시점에 C 가 채워 넣는다 (현재 플레이스홀더).
@@ -45,13 +45,13 @@ A↔B↔C 사이의 공유 스키마는 무단 변경 시 전체 파이프라인
 | `docs` | `docs/**`, `*.md` |
 | `ci` | `.github/**`, `lefthook.yml`, `.codex/**`, `.claude/**` |
 
-라벨은 PR 분류·필터링용 — 게이트가 아니다. `interface` 라벨이 붙으면 §1 의 변경 절차를 적용한다.
+라벨은 PR 분류, 필터링용 — 게이트가 아니다. `interface` 라벨이 붙으면 §1 의 변경 절차를 적용한다.
 
 ## 4. Environment Variable Changes
 
 새 환경변수 키를 추가할 때는 **같은 PR 에서** 두 파일을 동시에 갱신한다:
 - `.env.example` — 키 이름 + 더미/설명 값
-- `docs/04-env-vars.md` — 키 용도·필수 여부·기본값
+- `docs/04-env-vars.md` — 키 용도, 필수 여부, 기본값
 
 코드에서 새 키를 읽는데 위 두 파일이 안 바뀐 PR 은 리뷰에서 반려한다.
 
@@ -66,6 +66,6 @@ A↔B↔C 사이의 공유 스키마는 무단 변경 시 전체 파이프라인
 
 ## 관련 문서
 
-- 모듈 경계·포맷·네이밍 → [code-style.md](code-style.md)
-- 브랜치·커밋·PR 분할 → [version-control.md](version-control.md)
+- 모듈 경계, 포맷, 네이밍 → [code-style.md](code-style.md)
+- 브랜치, 커밋, PR 분할 → [version-control.md](version-control.md)
 - 인터페이스 스키마 상세 → `docs/03-interface-schema.md`

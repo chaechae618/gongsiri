@@ -6,7 +6,7 @@ description: Split a bulk working tree into atomic commits by concern.
 # split — gongsiri Bulk-to-Atomic Commit Skill
 
 <Purpose>
-여러 관심사(concern)가 뒤섞인 거대한 dirty working tree를 focused·reviewable한 atomic commit 여러 개로 분할한다. 각 concern은 현재 feature 브랜치 위의 한 커밋이 된다. `docs/rules/version-control.md` §3 "코딩 전 1 PR = 1 concern 분해"의 사후 교정 도구다.
+여러 관심사(concern)가 뒤섞인 거대한 dirty working tree를 focused, reviewable한 atomic commit 여러 개로 분할한다. 각 concern은 현재 feature 브랜치 위의 한 커밋이 된다. `docs/rules/version-control.md` §3 "코딩 전 1 PR = 1 concern 분해"의 사후 교정 도구다.
 </Purpose>
 
 <Use_When>
@@ -25,7 +25,7 @@ description: Split a bulk working tree into atomic commits by concern.
 1. **브랜치 가드 (먼저)**:
    - `git branch --show-current` 실행.
    - 결과가 `main` 또는 `dev` 이면 **즉시 중단**:
-     > "현재 `<branch>` 브랜치입니다. gongsiri 컨벤션상 main·dev 에서는 커밋 금지. `git checkout -b feature/<owner>-<scope>` 로 분기 후 다시 호출하세요."
+     > "현재 `<branch>` 브랜치입니다. gongsiri 컨벤션상 main, dev 에서는 커밋 금지. `git checkout -b feature/<owner>-<scope>` 로 분기 후 다시 호출하세요."
    - `feature/*` 브랜치면 진행.
 
 2. **Survey (변경 전수조사)**:
@@ -59,7 +59,7 @@ description: Split a bulk working tree into atomic commits by concern.
 <Good>
 `feature/A-collector` 브랜치에서 working tree에 DART 수집 코드 + retry 리팩터 + 문서 변경이 섞임:
 - 3개 concern 그룹 제안 → 사용자 확인 → 3개 atomic commit 생성.
-Why good: 각 커밋이 단일 주제, 리뷰·revert 가능.
+Why good: 각 커밋이 단일 주제, 리뷰, revert 가능.
 </Good>
 
 <Bad>

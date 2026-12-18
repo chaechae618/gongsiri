@@ -1,7 +1,7 @@
 # 협업 규칙 — Version Control
 
 > SE 분과: **Version Control**
-> 이 문서는 gongsiri 의 브랜치·커밋·PR 규칙을 정의한다.
+> 이 문서는 gongsiri 의 브랜치, 커밋, PR 규칙을 정의한다.
 > 규칙 본문은 여기에만 있다 — 다른 곳은 포인터일 뿐이다.
 
 ---
@@ -12,7 +12,7 @@
   - `<owner>` = `A` / `B` / `C` (사람 담당) 또는 기능 약어.
   - `<scope>` = 작업 범위 단어. 예: `feature/A-collector-dart`, `feature/C-collab-guardrails`.
 - **PR 타겟은 항상 `dev`.** `main` 으로 직접 PR 금지.
-- `main` · `dev` 직접 commit/push 금지 — Claude Code PreToolUse 훅 + `.codex/hooks.json` 미러 + `lefthook` pre-push 3중 차단.
+- `main`, `dev` 직접 commit/push 금지 — Claude Code PreToolUse 훅 + `.codex/hooks.json` 미러 + `lefthook` pre-push 3중 차단.
 - `dev → main` 머지는 데모 전날/배포 직전에만.
 
 ## 2. Conventional Commits
@@ -25,10 +25,10 @@
   | `feat` | 새 기능 / 사용자 영향 있는 추가 |
   | `fix` | 버그 수정 |
   | `docs` | 문서만 변경 |
-  | `chore` | 빌드·도구·잡일 (코드 동작 변화 없음) |
+  | `chore` | 빌드, 도구, 잡일 (코드 동작 변화 없음) |
   | `refactor` | 동작 동일, 구조 개선 |
-  | `test` | 테스트 추가·수정 |
-  | `style` | 포맷·공백·세미콜론만 (로직 변화 없음) |
+  | `test` | 테스트 추가, 수정 |
+  | `style` | 포맷, 공백, 세미콜론만 (로직 변화 없음) |
 
 - `<scope>` 는 선택. 범위가 명확하거나 작은 변경이면 생략 가능.
 - `<summary>` 는 50자 내, 명령형 동사로 시작, 마침표 없음. 한국어/영어 모두 OK.
@@ -47,9 +47,9 @@
 
 ## 4. Atomic Commit
 
-- **1 커밋 = 1 논리적 변경.** `fix: everything` · `update files` 같은 커밋 금지.
+- **1 커밋 = 1 논리적 변경.** `fix: everything`, `update files` 같은 커밋 금지.
 - 한 커밋의 변경은 한 문장으로 설명 가능해야 한다 (code-style.md Rule 3 와 같은 정신).
-- 리뷰·revert·bisect 가 가능하려면 커밋이 atomic 해야 한다.
+- 리뷰, revert, bisect 가 가능하려면 커밋이 atomic 해야 한다.
 - 여러 주제가 staged 되었으면 `/commit` 스킬이 가장 큰 주제만 묶고 나머지는 후속 커밋으로 안내한다.
 
 ## 5. PR Size Guidance (soft)
@@ -57,7 +57,7 @@
 soft 목표치 — **블록이 아니라 경고**:
 
 - diff **< 400 LOC**
-- 변경 파일 **< 20개** (`.lock`·생성 파일 제외)
+- 변경 파일 **< 20개** (`.lock`, 생성 파일 제외)
 
 초과 시 `.github/workflows/pr-check.yml` 의 size-check 잡이 `size/large` 라벨 + 경고 코멘트를 단다. **머지를 막지 않는다** (exit 0). 거대 PR 은 리뷰 품질을 떨어뜨리므로 분할을 권장하는 신호일 뿐이다.
 
@@ -73,5 +73,5 @@ soft 목표치 — **블록이 아니라 경고**:
 
 ## 관련 문서
 
-- 모듈 경계·포맷·네이밍 → [code-style.md](code-style.md)
-- 인터페이스 변경·CODEOWNERS → [change-management.md](change-management.md)
+- 모듈 경계, 포맷, 네이밍 → [code-style.md](code-style.md)
+- 인터페이스 변경, CODEOWNERS → [change-management.md](change-management.md)

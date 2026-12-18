@@ -61,7 +61,7 @@ schemaVersion: 1
 
 - backend HTTP 통일 / subprocess→REST 전환은 **재플랫폼**이지 "기획서 채우기"가 아님.
 - `docs/06` "no HTTP delegation" 개정 + 팀 합의 필요 → skill 작업 이후 별도 PR.
-- 현 subprocess bridge는 동작·테스트 통과 중. 스키마는 이미 `backend/schemas/` + `docs/03·07`로 단일 출처.
+- 현 subprocess bridge는 동작, 테스트 통과 중. 스키마는 이미 `backend/schemas/` + `docs/03, 07`로 단일 출처.
 
 관련: [[gongsiri 에이전트 아키텍처]], [[Tool vs Skill — 에이전트 멘탈 모델]]
 

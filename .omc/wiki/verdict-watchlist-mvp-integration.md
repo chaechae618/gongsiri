@@ -27,7 +27,7 @@ schemaVersion: 1
 **검증 시나리오:** SK하이닉스 검색 → 워치리스트 추가 → 주가 갱신 → 지금 체크 → /report/000660
 **결과:** 6/6 PASS (visual-verdict via Playwright MCP)
 
-## 통합 도중 발견·패치한 결함 4건
+## 통합 도중 발견, 패치한 결함 4건
 
 ### 1. 라우트 등록 순서 shadowing
 

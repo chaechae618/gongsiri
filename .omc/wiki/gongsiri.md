@@ -17,7 +17,7 @@ created: 2026-05-21T06:10:55.215Z
 updated: 2026-05-21T13:22:08.019Z
 sources:
   [
-    "assets/공시리 기획서.pdf §4·§8",
+    "assets/공시리 기획서.pdf §4, §8",
     "AGENTS.md R&R",
     "docs/05~07",
     "agent/src/*",
@@ -34,11 +34,11 @@ schemaVersion: 1
 
 ## 팀 R&R (AGENTS.md)
 
-- **A** = 수집·정규화 (`backend/collector/`) → `normalized_data_bundle`
-- **B** = 분석·**리포트** (`backend/analyzer/`) → `analysis_result` (단기/장기 리포트 본문, 6항목 체크리스트)
-- **C** = Pi 런타임·**오케스트레이션** (`agent/`) → manual prompt runtime, skill/tool orchestration, typed envelope
+- **A** = 수집, 정규화 (`backend/collector/`) → `normalized_data_bundle`
+- **B** = 분석, **리포트** (`backend/analyzer/`) → `analysis_result` (단기/장기 리포트 본문, 6항목 체크리스트)
+- **C** = Pi 런타임, **오케스트레이션** (`agent/`) → manual prompt runtime, skill/tool orchestration, typed envelope
 
-주의: **리포트 본문 산문 생성은 C(agent)의 일** (2026-05-22 결정 반영). B(analyzer)는 정량 채점(6항목 체크리스트, risk_score/level)만 담당. agent가 Pi SDK skill(`gongsiri-report`, `gongsiri-qa`, `gongsiri-checklist-explanation`)로 Solar 추론·리포트 서술·QA 답변을 생성. `solar_step2.py` 제거됨.
+주의: **리포트 본문 산문 생성은 C(agent)의 일** (2026-05-22 결정 반영). B(analyzer)는 정량 채점(6항목 체크리스트, risk_score/level)만 담당. agent가 Pi SDK skill(`gongsiri-report`, `gongsiri-qa`, `gongsiri-checklist-explanation`)로 Solar 추론, 리포트 서술, QA 답변을 생성. `solar_step2.py` 제거됨.
 
 ## 기획서 기준 agent = 레이어 2 "에이전트 코어"
 
@@ -48,7 +48,7 @@ schemaVersion: 1
 2. **수동 트리거** — "지금 공시 체크" 버튼
 3. **기억 저장소** — 분석 이력 보존 → 변화 패턴 감지
 
-기획서 §3 "에이전트가 에이전트인 이유" = 능동성·지속성·대화성·기억·포트폴리오 시각. (도구 반복 호출 reasoning loop가 아니라 **자율 동작**으로 정의됨.)
+기획서 §3 "에이전트가 에이전트인 이유" = 능동성, 지속성, 대화성, 기억, 포트폴리오 시각. (도구 반복 호출 reasoning loop가 아니라 **자율 동작**으로 정의됨.)
 
 ## 프론트 ↔ 에이전트 ↔ backend 관계
 
@@ -61,8 +61,8 @@ schemaVersion: 1
 ```
 
 - `docs/06`: "no HTTP delegation", "backend/main.py remains passive and separate from Pi hosting".
-- 프론트 6개 페이지 중 4개(워치리스트·대시보드·리포트·포트폴리오)는 에이전트 무관 — REST 직접.
-- 2개(QA·"지금 공시 체크")만 에이전트 경유.
+- 프론트 6개 페이지 중 4개(워치리스트, 대시보드, 리포트, 포트폴리오)는 에이전트 무관 — REST 직접.
+- 2개(QA, "지금 공시 체크")만 에이전트 경유.
 
 ## 현재 agent/ 코드 상태
 
@@ -72,7 +72,7 @@ schemaVersion: 1
   - `fetchDisclosures` — 기존 tool, 호환성 유지 (report 경로 registry 제외)
   - `runRiskAnalysis` (`run_risk_analysis`) — **신규** 6항목 정량 채점 파이프라인 실행
   - `fetchDisclosureEvidence` (`fetch_disclosure_evidence`) — **신규** 공시 근거 조회
-  - `fetchTradeInfo` (`fetch_trade_info`) — **신규** 주가·거래 정보 조회
+  - `fetchTradeInfo` (`fetch_trade_info`) — **신규** 주가, 거래 정보 조회
   - `searchNews` (`search_news`) — **신규** 뉴스 검색
 - ✅ skill 3개 (`gongsiri-` prefix, Pi SDK `skillsOverride` 로드):
   - `gongsiri-report` — tool-loop 활성, 4개 tool 자율 호출, 최대 5턴 60s
@@ -103,10 +103,10 @@ schemaVersion: 1
   아래**에 위치, 백엔드가 내부 HTTP로 호출.
 - 에이전트 런타임 = 별도 상시 Node HTTP 서비스, 실제 Pi SDK(`@earendil-works/pi-coding-agent`)
   사용. 기존 `agent/`는 이름만 Pi였고 SDK 의존성 0건이었음 → SDK 기반으로 재구성.
-- 에이전트는 leaf — 백엔드·운영 DB 역호출 금지. `runAnalysisPipelineTool →
+- 에이전트는 leaf — 백엔드, 운영 DB 역호출 금지. `runAnalysisPipelineTool →
 /pipeline/trigger` 순환 제거.
-- Option A: 백엔드가 수집·6항목 채점, 에이전트는 Solar 추론·리포트 서술/QA 생성.
-- 단, "리포트 본문 생성은 B(analyzer)의 일" 원칙은 정량 채점에 한정 — 정성 서술·
+- Option A: 백엔드가 수집, 6항목 채점, 에이전트는 Solar 추론, 리포트 서술/QA 생성.
+- 단, "리포트 본문 생성은 B(analyzer)의 일" 원칙은 정량 채점에 한정 — 정성 서술, 
   QA 답변은 에이전트(C)가 Solar로 생성.
 
 상세: [[gongsiri 에이전트 HTTP + Pi SDK 전환 결정]]

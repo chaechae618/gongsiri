@@ -6,7 +6,7 @@ description: Record why this change was made to the team wiki work log.
 # worklog — gongsiri 팀 작업 기록 Skill
 
 <Purpose>
-의미 있는 작업을 마친 뒤 "왜 이 변경을 만들었는가"를 사용자에게 물어, 날짜·시간이 찍힌 항목을 팀 공유 위키 작업 로그 `.omc/wiki/worklog.md` 에 추가한다. `.omc/` 는 gitignore 되지만 `.omc/wiki/` 는 `.gitignore` 예외로 팀에 공유된다.
+의미 있는 작업을 마친 뒤 "왜 이 변경을 만들었는가"를 사용자에게 물어, 날짜, 시간이 찍힌 항목을 팀 공유 위키 작업 로그 `.omc/wiki/worklog.md` 에 추가한다. `.omc/` 는 gitignore 되지만 `.omc/wiki/` 는 `.gitignore` 예외로 팀에 공유된다.
 </Purpose>
 
 <Use_When>
@@ -53,9 +53,9 @@ description: Record why this change was made to the team wiki work log.
 ```
 ## 2026-05-20 16:30 — feature/C-collab-guardrails
 **Commits**: a1b2c3d chore(collab): 팀 협업 룰셋 + CI 가드레일 구축
-**Why**: 본격 개발 전 바이브 코딩의 "기능 폭발"을 막을 SE 컨벤션·CI 가드레일을 미리 깔아둠.
+**Why**: 본격 개발 전 바이브 코딩의 "기능 폭발"을 막을 SE 컨벤션, CI 가드레일을 미리 깔아둠.
 ```
-Why good: 날짜·시간·브랜치·커밋·이유가 모두 기록됨 — 나중에 팀원이 맥락을 복원 가능.
+Why good: 날짜, 시간, 브랜치, 커밋, 이유가 모두 기록됨 — 나중에 팀원이 맥락을 복원 가능.
 </Good>
 
 <Bad>
@@ -68,6 +68,6 @@ Why bad: "왜"가 비어 있으면 작업 로그의 가치가 없다. Step 3 질
 <Final_Checklist>
 - [ ] `.omc/wiki/` 디렉토리 존재 보장 (`mkdir -p`)
 - [ ] 사용자에게 "왜" 질문하고 답을 받음
-- [ ] 날짜·시간·브랜치·커밋·이유가 모두 들어간 항목 append
+- [ ] 날짜, 시간, 브랜치, 커밋, 이유가 모두 들어간 항목 append
 - [ ] `.omc/wiki/worklog.md` 에 기록 완료 안내
 </Final_Checklist>

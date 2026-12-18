@@ -7,7 +7,7 @@
 
 ## Context
 
-Split-brain 발견: 워치리스트·공시 체크포인트·리포트 캐시가 `data/*.json` 파일로 관리되고, SQLite in-memory SoT(`/api/v1/dev/*`)와 동기화되지 않았다. 사용자가 `/watchlist` 페이지에서 종목을 추가하면 `data/watchlist.json`에만 반영되고 대시보드/QA SQLite에는 나타나지 않는 증상이 발생했다.
+Split-brain 발견: 워치리스트, 공시 체크포인트, 리포트 캐시가 `data/*.json` 파일로 관리되고, SQLite in-memory SoT(`/api/v1/dev/*`)와 동기화되지 않았다. 사용자가 `/watchlist` 페이지에서 종목을 추가하면 `data/watchlist.json`에만 반영되고 대시보드/QA SQLite에는 나타나지 않는 증상이 발생했다.
 
 분리된 두 store:
 
