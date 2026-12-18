@@ -43,6 +43,7 @@ The gap was not summarising one disclosure. It was **connecting everything into 
 ## 🏗️ Architecture
 
 ```mermaid
+%%{init: {"htmlLabels": false}}%%
 flowchart LR
     W(["⭐ Watchlist<br/>every 30 min"]):::input --> COL["🧺 Collector"]:::ai
     D[("📄 OpenDART<br/>12 categories")]:::store --> COL
