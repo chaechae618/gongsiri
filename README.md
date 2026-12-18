@@ -22,6 +22,12 @@
 | Stack | FastAPI, Next.js, a TypeScript agent runtime, Upstage Solar Pro and Document Parse, OpenDART, KRX, Naver Search API |
 | Upstream | Forked from [GoBeromsu/gongsiri](https://github.com/GoBeromsu/gongsiri), where the team worked |
 
+## 📌 Overview
+
+Gongsiri is an AI agent that reads Korean corporate disclosures for retail investors and flags early signs of a pump-and-dump stock before the investor buys in. For each stock on a watchlist it gathers DART disclosures, KRX prices and volumes, news and broker reports into one data bundle. A rule-based checklist then scores six manipulation signals. Solar explains each verdict in plain Korean, and a grounded Q&A answers follow-up questions from the same evidence.
+
+The core design choice is the split between rules and the LLM: **code decides whether a signal is present, and the LLM only explains why it matters.** The same bundle always gives the same risk level, and every sentence in the report can be traced back to a disclosure, a price series or a news item.
+
 ## 💡 Why this exists
 
 > 📈 *A small cap changes its business purpose to "AI and secondary batteries", issues convertible bonds, swaps its largest shareholder, and doubles in a month with no earnings behind it. Each fact is public. Nobody lines them up for you.*
