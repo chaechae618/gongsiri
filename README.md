@@ -1,9 +1,18 @@
-Gongsiri (공시리)
-================
+<div align="center">
 
-Gongsiri is an AI agent that reads Korean corporate disclosures for retail investors and flags early signs of a pump-and-dump stock before the investor buys in. For each stock on a watchlist it gathers DART disclosures, KRX prices and volumes, news and broker reports into one data bundle. A rule-based checklist then scores six manipulation signals. Solar explains each verdict in plain Korean, and a grounded Q&A answers follow-up questions from the same evidence.
+# 🚨 Gongsiri (공시리)
 
-The core design choice is the split between rules and the LLM: **code decides whether a signal is present, and the LLM only explains why it matters.** The same bundle always gives the same risk level, and every sentence in the report can be traced back to a disclosure, a price series or a news item.
+### Reads Korean disclosures, prices and news so a retail investor sees pump-and-dump warning signs before buying in
+
+<img src="https://img.shields.io/badge/Upstage-Solar%20Pro-7C3AED?style=for-the-badge" alt="Upstage Solar Pro"> <img src="https://img.shields.io/badge/OpenDART-disclosures-0EA5E9?style=for-the-badge" alt="OpenDART disclosures"> <img src="https://img.shields.io/badge/FastAPI-backend-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI backend"> <img src="https://img.shields.io/badge/Next.js-frontend-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js frontend">
+
+[Journey](docs/JOURNEY.md)
+
+</div>
+
+| 🎯 Problem | 🛠️ What I built | 📈 Result |
+|:--|:--|:--|
+| The warning signs of a manipulated small cap are scattered over hundreds of pages, and no tool connects disclosures, prices and news | A watchlist agent: collect into one bundle, score six rules in code, let Solar explain each verdict, answer follow-ups from the same evidence | **Same data, same verdict**: the LLM never decides the risk level<br>Every sentence traceable to a disclosure, price or news item<br>A synthetic test exposed a double-counting rule |
 
 | | |
 | --- | --- |
@@ -13,24 +22,50 @@ The core design choice is the split between rules and the LLM: **code decides wh
 | Stack | FastAPI, Next.js, a TypeScript agent runtime, Upstage Solar Pro and Document Parse, OpenDART, KRX, Naver Search API |
 | Upstream | Forked from [GoBeromsu/gongsiri](https://github.com/GoBeromsu/gongsiri), where the team worked |
 
-Why this project
-----------------
+## 💡 Why this exists
 
-To judge whether a small-cap stock is being set up for a pump and dump, a retail investor has to read hundreds of pages of disclosures and reports and line them up against prices, volumes and news. The warning signs are known: a sudden change of business purpose into a hot theme, convertible bonds and capital reductions, a change of the largest shareholder, a price surge with no earnings behind it. They are scattered across documents in different formats, and the decisive detail is often in a table or a footnote.
+> 📈 *A small cap changes its business purpose to "AI and secondary batteries", issues convertible bonds, swaps its largest shareholder, and doubles in a month with no earnings behind it. Each fact is public. Nobody lines them up for you.*
 
-We compared how investors use existing tools. Broker disclosure alerts notify but do not interpret. Reading DART directly does neither. General AI chat can interpret, but only what the investor pastes in, and nothing runs automatically. Broker research covers large caps, not the small caps where manipulation happens.
+The warning signs of a pump and dump are well known. They are scattered across disclosures in different formats, financial tables and price charts, and the decisive detail is often in a table on page 40.
 
-| Existing approach | Alerts | Interpretation | Automation |
-| --- | --- | --- | --- |
-| Broker disclosure alerts | Yes | No | No |
-| Reading DART directly | No | No | No |
-| Asking a general AI | No | Yes | No |
-| Broker research reports | No | Yes | No |
+We compared existing tools: broker alerts notify but do not interpret, reading DART does neither, a general AI interprets only what you paste in, and broker research skips the small caps where manipulation happens.
 
-The gap was not summarising one disclosure. It was **connecting disclosures, financials, prices and news into one context, and returning a risk verdict together with its evidence.** That became the problem statement.
+The gap was not summarising one disclosure. It was **connecting everything into one context and returning a verdict with its evidence**.
 
-Design decisions
-----------------
+**The question:** can an agent flag the pattern early, and prove every word of its warning?
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    W(["⭐ Watchlist<br/>every 30 min"]):::input --> COL["🧺 Collector"]:::ai
+    D[("📄 OpenDART<br/>12 categories")]:::store --> COL
+    K[("💹 KRX<br/>60 days of prices")]:::store --> COL
+    N[("📰 Naver news")]:::store --> COL
+    R[("📑 Broker PDFs<br/>Document Parse")]:::store --> COL
+    COL --> B["📦 One normalised bundle"]:::rule
+    B --> CL{"✅ 6 checklist rules<br/>fail, pass or unknown"}:::rule
+    CL -- "0 to 1" --> OK["🟢 Normal"]:::out
+    CL -- "2 to 3" --> CA["🟡 Caution"]:::out
+    CL -- "4 or more" --> HI["🔴 High risk"]:::warn
+    OK & CA & HI --> S["✍️ Solar explains why<br/>never decides"]:::ai
+    S --> QA["💬 Grounded Q&A<br/>same bundle"]:::out
+    classDef input fill:#FFF3E0,stroke:#FB8C00,stroke-width:2px,color:#E65100
+    classDef ai fill:#EDE7F6,stroke:#7E57C2,stroke-width:2px,color:#4527A0
+    classDef rule fill:#E8F5E9,stroke:#43A047,stroke-width:2px,color:#1B5E20
+    classDef store fill:#E3F2FD,stroke:#1E88E5,stroke-width:2px,color:#0D47A1
+    classDef out fill:#FCE4EC,stroke:#D81B60,stroke-width:2px,color:#880E4F
+    classDef warn fill:#FFEBEE,stroke:#E53935,stroke-width:2px,color:#B71C1C
+    classDef hw fill:#ECEFF1,stroke:#546E7A,stroke-width:2px,color:#263238
+```
+
+1. **Collect.** OpenDART disclosures are tagged into 12 categories (convertible bonds, rights issues, capital reductions, largest shareholder changes, mergers and others), which the checklist uses directly. KRX daily prices and volumes come through a proxy with a local cache, so only new days are fetched; the monthly maximum return and the volume spike ratio are computed here. Broker report PDFs are found by web search, checked to be real PDFs, downloaded and parsed with Document Parse. Failed parses are tagged and filtered out instead of entering the bundle as error text.
+2. **Check.** Six items are scored 1 (fail) or 0: change of business purpose, following a hot theme, capital structure change, abnormal price or volume surge, risky history (capital reduction, convertible bonds, largest shareholder change), and a surge without earnings. An item without enough data returns `unknown` rather than `pass`.
+3. **Classify.** The sum gives the level: 0 to 1 normal, 2 to 3 caution, 4 or more high.
+4. **Explain.** Solar receives the checklist, the disclosures, financials, prices and news, and writes why each item passed or failed. High-risk stocks get only a warning report; others get short-term (1 to 3 months) and long-term (6 to 12 months) analysis.
+5. **Answer.** Follow-up questions are answered from the same bundle and checklist, with the same system rule: name what the data does not contain, and never recommend buying or selling.
+
+## 🧭 Design decisions
 
 | Decision | Alternative we rejected | Why |
 | --- | --- | --- |
@@ -44,33 +79,7 @@ Design decisions
 
 The full decision log is in [docs/JOURNEY.md](docs/JOURNEY.md).
 
-How it works
-------------
-
-```mermaid
-flowchart LR
-    W[Watchlist] --> S[Scheduler, every 30 min]
-    S --> C[Collector]
-    C --> D[(OpenDART: disclosures, 12 categories)]
-    C --> K[(KRX: 60 days of price and volume)]
-    C --> N[(Naver: latest 10 news)]
-    C --> R[(Broker report PDFs via Document Parse)]
-    D & K & N & R --> B[NormalizedDataBundle]
-    B --> CL[Checklist engine: 6 items, pass / fail / unknown]
-    CL --> L{Risk level}
-    L -- normal or caution --> RP[Short and long term report by Solar]
-    L -- high --> WR[Warning report by Solar]
-    RP & WR --> Q[Grounded Q&A on the same bundle]
-```
-
-1. **Collect.** OpenDART disclosures are tagged into 12 categories (convertible bonds, rights issues, capital reductions, largest shareholder changes, mergers and others), which the checklist uses directly. KRX daily prices and volumes come through a proxy with a local cache, so only new days are fetched; the monthly maximum return and the volume spike ratio are computed here. Broker report PDFs are found by web search, checked to be real PDFs, downloaded and parsed with Document Parse. Failed parses are tagged and filtered out instead of entering the bundle as error text.
-2. **Check.** Six items are scored 1 (fail) or 0: change of business purpose, following a hot theme, capital structure change, abnormal price or volume surge, risky history (capital reduction, convertible bonds, largest shareholder change), and a surge without earnings. An item without enough data returns `unknown` rather than `pass`.
-3. **Classify.** The sum gives the level: 0 to 1 normal, 2 to 3 caution, 4 or more high.
-4. **Explain.** Solar receives the checklist, the disclosures, financials, prices and news, and writes why each item passed or failed. High-risk stocks get only a warning report; others get short-term (1 to 3 months) and long-term (6 to 12 months) analysis.
-5. **Answer.** Follow-up questions are answered from the same bundle and checklist, with the same system rule: name what the data does not contain, and never recommend buying or selling.
-
-Installation and usage
-----------------------
+## 🚀 Quick start
 
     cp .env.example .env        # UPSTAGE_API_KEY, DART_API_KEY, NAVER_CLIENT_ID, NAVER_CLIENT_SECRET
     make dev                    # back end :8000, agent :8787, front end :3000
@@ -85,8 +94,10 @@ Tests and the checklist evaluation below:
     python -m pytest tests backend/tests
     python eval/checklist_sanity.py
 
-Evaluation
-----------
+## 📊 Evaluation
+
+> [!NOTE]
+> There is no public set of confirmed manipulated stocks, so the evaluation checks correctness, reproducibility and sanity on a synthetic company, and reports the rule problems it found.
 
 There is no public dataset of confirmed manipulated stocks, so the evaluation asks three narrower questions.
 
@@ -122,8 +133,7 @@ Report and Q&A answers are generated from the same bundle with the rule "say wha
 - One real company was checked end to end; small caps with actual warnings were not.
 - Grounding of Solar's explanation is not measured automatically.
 
-What came next
---------------
+## 🔭 What came next
 
 The MVP ran end to end for the Ambassador showcase: watchlist search and registration, scheduled disclosure checks, the six-item report and follow-up Q&A. After that the team moved the agent into its own runtime with skills for monitoring and report writing, and added a dev database and deployment configuration.
 
@@ -134,8 +144,7 @@ Roadmap, in the order the evaluation suggests:
 3. **Measure grounding.** Check every number and document named in a Solar report against the bundle, and report the share that cannot be found.
 4. **Product.** OAuth login, saved watchlists and push alerts, then chart-based anomaly detection on intraday data.
 
-Repository layout
------------------
+## 🗂️ Repository layout
 
 | Path | Contents |
 | --- | --- |
@@ -147,7 +156,6 @@ Repository layout
 | `eval/` | Checklist sanity evaluation and its synthetic fixture |
 | `docs/` | Team design documents (Korean) and [JOURNEY.md](docs/JOURNEY.md) |
 
-What I learned
---------------
+## 🧠 What I learned
 
 Most of the value was decided before any model was called. Once all five sources became one bundle with an explicit `missing_fields`, the rules, the report and the Q&A could agree with each other. The evaluation taught the opposite lesson too: a rule system is only as honest as its handling of missing data. A price check that passes on one day of history looks like evidence of safety, and that is worse than saying "unknown".
