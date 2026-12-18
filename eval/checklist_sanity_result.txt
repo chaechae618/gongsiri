@@ -1,12 +1,12 @@
 daily price rows in bundle: 1
 
-## A. real bundle: score 2, level caution
+## A. synthetic large-cap bundle: score 2, level caution
   pass    business-purpose-change    
   pass    hot-theme-following        
   fail    capital-structure-change   합병등종료보고서(합병)
   pass    abnormal-price-surge       monthly_return_max=0; volume_spike_ratio=0
   fail    risky-history              합병등종료보고서(합병)
-  pass    performance-divergence     revenue=640465512784.0; operating_income=137725978047.0
+  pass    performance-divergence     revenue=600000000000.0; operating_income=130000000000.0
 
 ## B. same bundle without the one merger completion report: score 0, level normal
   pass    business-purpose-change    
@@ -14,7 +14,7 @@ daily price rows in bundle: 1
   pass    capital-structure-change   
   pass    abnormal-price-surge       monthly_return_max=0; volume_spike_ratio=0
   pass    risky-history              
-  pass    performance-divergence     revenue=640465512784.0; operating_income=137725978047.0
+  pass    performance-divergence     revenue=600000000000.0; operating_income=130000000000.0
 
 ## C. price history removed entirely: score 2, level caution
   pass    business-purpose-change    
@@ -22,7 +22,7 @@ daily price rows in bundle: 1
   fail    capital-structure-change   합병등종료보고서(합병)
   unknown abnormal-price-surge       monthly_return_max=0; volume_spike_ratio=0
   fail    risky-history              합병등종료보고서(합병)
-  pass    performance-divergence     revenue=640465512784.0; operating_income=137725978047.0
+  pass    performance-divergence     revenue=600000000000.0; operating_income=130000000000.0
 
 ## D. synthetic surge (+60 % month, 3.5x volume): score 3, level caution
   pass    business-purpose-change    
@@ -30,4 +30,4 @@ daily price rows in bundle: 1
   fail    capital-structure-change   합병등종료보고서(합병)
   fail    abnormal-price-surge       monthly_return_max=60.0; volume_spike_ratio=3.5
   fail    risky-history              합병등종료보고서(합병)
-  pass    performance-divergence     revenue=640465512784.0; operating_income=137725978047.0
+  pass    performance-divergence     revenue=600000000000.0; operating_income=130000000000.0

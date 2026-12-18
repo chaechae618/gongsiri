@@ -59,7 +59,7 @@ As the agent gained skills, it was tempting to let it fetch pages directly. That
 7. Testing on a real company
 ----------------------------
 
-With the pipeline working, the obvious check was a company that should come out clean. The real bundle collected for Kakao, a large-cap with no market-alert designation, scored 2: caution. Varying one field at a time (`eval/checklist_sanity.py`) explained why.
+With the pipeline working, the obvious check was a company that should come out clean. A bundle for a large-cap with routine disclosures, healthy financials and no market-alert designation scored 2: caution. (The repository reproduces it with a synthetic bundle for an invented company.) Varying one field at a time (`eval/checklist_sanity.py`) explained why.
 
 1. One merger completion report failed two items, because capital structure change and risky history read the same disclosure categories.
 2. The bundle had a single day of prices, and the price item still passed with a return of 0. It only returned unknown when the series was completely empty.

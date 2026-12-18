@@ -94,13 +94,13 @@ There is no public dataset of confirmed manipulated stocks, so the evaluation as
 
 The repository has 97 automated tests covering DART parsing, KRX search, normalisation, the checklist, the analysis contract, routes and the dev database. On the fork's current state 94 pass. Of the 3 failures, two check an older interface (a removed `chat_json` helper and an older response shape) and one is a dev-database watchlist test. The checklist itself is deterministic by construction and has its own test, so the same bundle always yields the same level.
 
-### 2. Does the checklist behave sensibly on a real company?
+### 2. Does the checklist behave sensibly on a company that should come out clean?
 
-`eval/checklist_sanity.py` runs the checklist on a real bundle collected for **Kakao (035720)** in May 2026: 20 DART disclosures, financials, 10 news items. Kakao is a large-cap without any market-alert designation, so the expected answer is normal. Three variants each change one field to show which input moves the score. Output: [eval/checklist_sanity_result.txt](eval/checklist_sanity_result.txt).
+`eval/checklist_sanity.py` runs the checklist on a **synthetic bundle for an invented large-cap** (`eval/fixtures/make_synthetic_bundle.py`). It has the same shape as a real collector output: 20 routine DART disclosures including one merger completion report, healthy financials, one day of prices and 10 neutral news items. Nothing in it looks like manipulation, so the expected answer is normal. Three variants each change one field to show which input moves the score. Output: [eval/checklist_sanity_result.txt](eval/checklist_sanity_result.txt).
 
 | Case | Score | Level | What fired |
 | --- | --- | --- | --- |
-| A. Real bundle | 2 | **caution** | One merger completion report fails two items, capital structure change and risky history |
+| A. Synthetic large-cap bundle | 2 | **caution** | One merger completion report fails two items, capital structure change and risky history |
 | B. Same bundle without that report | 0 | normal | Nothing |
 | C. Price history removed | 2 | caution | Price item correctly becomes `unknown` |
 | D. Synthetic surge, +60 % in a month and 3.5x volume | 3 | caution | Price item fails as well |
@@ -108,7 +108,7 @@ The repository has 97 automated tests covering DART parsing, KRX search, normali
 This found four real problems.
 
 1. **Double counting.** Capital structure change and risky history read the same list of disclosure categories, so one routine merger report counts twice and puts a large-cap in caution. A real risk signal on top of that (case D) still does not reach high.
-2. **Thin data passes.** The real bundle held only one day of prices. The price item returned `pass` with a return of 0, not `unknown`, because it only checks whether the series is empty. One day cannot show a surge, so this is silent missing data, the exact thing the output boundary is meant to prevent.
+2. **Thin data passes.** The bundle holds only one day of prices, as collector outputs often do. The price item returned `pass` with a return of 0, not `unknown`, because it only checks whether the series is empty. One day cannot show a surge, so this is silent missing data, the exact thing the output boundary is meant to prevent.
 3. **The surge-without-earnings item only fires when financials are missing.** When financials exist, a price that outruns earnings is not checked at all.
 4. **The capital structure item does not check the "new business at the same time" half of its definition.**
 
@@ -144,7 +144,7 @@ Repository layout
 | `backend/schemas/bundle.py` | The `NormalizedDataBundle` schema |
 | `agent/` | TypeScript agent runtime, scheduler, skills for monitoring and reports |
 | `frontend/` | Next.js dashboard, watchlist, report and Q&A screens |
-| `eval/` | Checklist sanity evaluation and its real Kakao fixture |
+| `eval/` | Checklist sanity evaluation and its synthetic fixture |
 | `docs/` | Team design documents (Korean) and [JOURNEY.md](docs/JOURNEY.md) |
 
 What I learned

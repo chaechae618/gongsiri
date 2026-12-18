@@ -1,14 +1,14 @@
-"""Sanity check for the rule-based checklist on a real data bundle.
+"""Sanity check for the rule-based checklist.
 
-The bundle in fixtures/ was collected by the gongsiri collector for Kakao
-(035720, KOSPI) in May 2026: 20 DART disclosures, financials, KRX prices,
-10 Naver news snippets. The third-party broker report text was removed.
+The bundle in fixtures/ is synthetic (see fixtures/make_synthetic_bundle.py):
+an invented large-cap with routine disclosures, one merger completion
+report, healthy financials, a single daily price row and neutral news.
+Nothing in it should look like manipulation, so a well-behaved checklist
+should place it at "normal". The script runs the bundle and three
+controlled variants, each changing one field, to show which inputs move
+the score.
 
-Kakao is a large-cap with no market-alert designation, so a well-behaved
-checklist should place it at "normal". The script runs the real bundle and
-three controlled variants, each changing one field, to show which inputs
-move the score.
-
+    python eval/fixtures/make_synthetic_bundle.py
     python eval/checklist_sanity.py
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ from backend.analyzer.checklist import (  # noqa: E402
 )
 from backend.schemas.bundle import NormalizedDataBundle  # noqa: E402
 
-FIXTURE = Path(__file__).parent / "fixtures" / "kakao_035720_bundle.json"
+FIXTURE = Path(__file__).parent / "fixtures" / "synthetic_largecap_bundle.json"
 
 
 def run(name: str, raw: dict) -> None:
@@ -46,7 +46,7 @@ def main() -> None:
         sys.stdout.reconfigure(encoding="utf-8")
     raw = json.loads(FIXTURE.read_text(encoding="utf-8"))
     print(f"daily price rows in bundle: {len(raw['price_volume']['daily'])}")
-    run("A. real bundle", raw)
+    run("A. synthetic large-cap bundle", raw)
 
     no_merger = copy.deepcopy(raw)
     no_merger["disclosures"] = [

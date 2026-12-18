@@ -1,0 +1,251 @@
+{
+  "company": {
+    "corp_name": "샘플전자(가상)",
+    "stock_code": "000000",
+    "corp_code": "00000000",
+    "market": "KOSPI"
+  },
+  "disclosures": [
+    {
+      "rcept_no": "20260512900000",
+      "report_nm": "분기보고서 (2026.03)",
+      "rcept_dt": "20260512",
+      "parsed_text": null,
+      "url": null,
+      "category": "quarterly_report"
+    },
+    {
+      "rcept_no": "20260508900001",
+      "report_nm": "특수관계인에대한자금대여",
+      "rcept_dt": "20260508",
+      "parsed_text": null,
+      "url": null,
+      "category": "related_party_loan"
+    },
+    {
+      "rcept_no": "20260508900002",
+      "report_nm": "합병등종료보고서(합병)",
+      "rcept_dt": "20260508",
+      "parsed_text": null,
+      "url": null,
+      "category": "merger"
+    },
+    {
+      "rcept_no": "20260506900003",
+      "report_nm": "기업설명회(IR)개최(안내공시)",
+      "rcept_dt": "20260506",
+      "parsed_text": null,
+      "url": null,
+      "category": "ir_event"
+    },
+    {
+      "rcept_no": "20260430900004",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "rcept_dt": "20260430",
+      "parsed_text": null,
+      "url": null,
+      "category": "stock_option"
+    },
+    {
+      "rcept_no": "20260430900005",
+      "report_nm": "주식매수선택권부여에관한신고",
+      "rcept_dt": "20260430",
+      "parsed_text": null,
+      "url": null,
+      "category": "stock_option"
+    },
+    {
+      "rcept_no": "20260428900006",
+      "report_nm": "주주명부폐쇄기간또는기준일설정",
+      "rcept_dt": "20260428",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260425900007",
+      "report_nm": "기타경영사항(자율공시)",
+      "rcept_dt": "20260425",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900008",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900009",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900010",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900011",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900012",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900013",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900014",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900015",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900016",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900017",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900018",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    },
+    {
+      "rcept_no": "20260420900019",
+      "report_nm": "임원ㆍ주요주주특정증권등소유상황보고서",
+      "rcept_dt": "20260420",
+      "parsed_text": null,
+      "url": null,
+      "category": "other"
+    }
+  ],
+  "financials": {
+    "revenue": 600000000000.0,
+    "operating_income": 130000000000.0,
+    "equity": 7000000000000.0,
+    "market_cap": null
+  },
+  "price_volume": {
+    "daily": [
+      {
+        "date": "20260515",
+        "close": 50000.0,
+        "volume": 900000
+      }
+    ],
+    "monthly_return_max": null,
+    "volume_spike_ratio": null
+  },
+  "news_docs": [
+    {
+      "title": "샘플전자, 분기 실적 발표 (1)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (2)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (3)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (4)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (5)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (6)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (7)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (8)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (9)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    },
+    {
+      "title": "샘플전자, 분기 실적 발표 (10)",
+      "date": "20260514",
+      "body": "가상의 회사에 대한 중립적인 실적 기사입니다. 테스트용으로 만든 문장입니다.",
+      "url": null
+    }
+  ],
+  "parsed_reports": [],
+  "missing_fields": []
+}
